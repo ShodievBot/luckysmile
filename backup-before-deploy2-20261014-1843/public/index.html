@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem('ls-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <script>
+    // Language by remembered choice, then by browser language; Russian for CIS languages, English otherwise.
+    (function () {
+      var supported = ["ru", "uz", "en"];
+      var lang = null;
+      try { lang = localStorage.getItem('ls-lang'); } catch (e) {}
+      if (supported.indexOf(lang) === -1) {
+        lang = null;
+        var prefs = navigator.languages || [navigator.language || 'ru'];
+        for (var i = 0; i < prefs.length && !lang; i++) {
+          var p = String(prefs[i]).toLowerCase().slice(0, 2);
+          if (supported.indexOf(p) !== -1) lang = p;
+          else if (['kk', 'ky', 'tg', 'be', 'uk', 'tk', 'az', 'hy', 'ka'].indexOf(p) !== -1) lang = 'ru';
+        }
+        lang = lang || 'en';
+      }
+      location.replace("/" + lang + location.search + location.hash);
+    })();
+  </script>
+  <title>Lucky Smile — стоматология в Самарканде | Samarqanddagi stomatologiya | Dental clinic in Samarkand</title>
+  <meta name="description" content="Lucky Smile — стоматология в Самарканде, ул. Шамсия, 23. Samarqanddagi stomatologiya. Dental clinic in Samarkand." />
+  <link rel="canonical" href="https://luckysmile.vercel.app/" />
+  <link rel="alternate" hreflang="ru" href="https://luckysmile.vercel.app/ru" />
+  <link rel="alternate" hreflang="uz" href="https://luckysmile.vercel.app/uz" />
+  <link rel="alternate" hreflang="en" href="https://luckysmile.vercel.app/en" />
+  <link rel="alternate" hreflang="x-default" href="https://luckysmile.vercel.app/" />
+  <meta name="google-site-verification" content="kwuOR4ycp488-uDaNL_DF44S2cnKqhvE8qduZyx2_W8" />
+  <meta name="yandex-verification" content="a38f17123308e751" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body style="padding-bottom:0">
+  <main class="chooser">
+    <div>
+      <img src="favicon.svg" alt="Lucky Smile" width="72" height="72" style="margin:0 auto 18px" />
+      <h1 style="font-size:2rem">Lucky Smile</h1>
+      <p class="muted">Выберите язык · Tilni tanlang · Choose a language</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/ru" hreflang="ru" lang="ru" data-set-lang="ru">Русский</a><a class="btn btn--ghost" href="/uz" hreflang="uz" lang="uz" data-set-lang="uz">O‘zbekcha</a><a class="btn btn--ghost" href="/en" hreflang="en" lang="en" data-set-lang="en">English</a></div>
+    </div>
+  </main>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
